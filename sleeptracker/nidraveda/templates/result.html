@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sleep Result | NIDRAVEDA</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* 🌌 ANIMATED BACKGROUND */
+    background: linear-gradient(-45deg,#021a14,#000000,#042a1f,#000000);
+    background-size:400% 400%;
+    animation: bgMove 10s ease infinite;
+    color:white;
+    overflow:hidden;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* 🌟 FLOATING PARTICLES */
+.particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:#00cc88;
+    border-radius:50%;
+    opacity:0.5;
+    animation: float 6s infinite alternate;
+}
+
+.particle:nth-child(1){ top:20%; left:30%; }
+.particle:nth-child(2){ top:70%; left:60%; }
+.particle:nth-child(3){ top:40%; left:80%; }
+.particle:nth-child(4){ top:60%; left:20%; }
+
+@keyframes float{
+    from{ transform:translateY(0); opacity:0.3; }
+    to{ transform:translateY(-20px); opacity:1; }
+}
+
+/* 🌿 CARD ANIMATION */
+.box{
+    width:520px;
+    padding:40px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    text-align:center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    margin-bottom:10px;
+    font-size:28px;
+}
+
+/* =========================
+   ANIMATED CIRCLE
+========================= */
+.circle{
+    position:relative;
+    width:180px;
+    height:180px;
+    margin:20px auto;
+}
+
+svg{
+    transform: rotate(-90deg);
+}
+
+circle{
+    fill:none;
+    stroke-width:12;
+    stroke-linecap:round;
+}
+
+.bg{
+    stroke:#222;
+}
+
+.progress{
+    stroke:#00cc88;
+    stroke-dasharray:440;
+    stroke-dashoffset:440;
+    transition:2s ease;
+}
+
+/* CENTER */
+.inner{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.inner span{
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* 🔘 BUTTON */
+button{
+    margin-top:25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:10px;
+    background:#00cc88;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:0 0 15px #00cc88;
+}
+
+/* TIPS */
+.tips{
+    display:none;
+    margin-top:20px;
+    text-align:left;
+    color:#cceee0;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* LINK */
+a{
+    display:inline-block;
+    margin-top:25px;
+    padding:10px 25px;
+    border:1px solid #00cc88;
+    color:#00cc88;
+    text-decoration:none;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+a:hover{
+    background:#00cc88;
+    color:black;
+}
+
+</style>
+
+<script>
+function showTips(){
+    document.getElementById("tips").style.display="block";
+}
+
+window.onload = function(){
+
+    let score = parseInt("{{ sleep_score }}");
+
+    let color = "#00cc88";
+
+    if(score < 40) color = "#ff4d4d";
+    else if(score < 60) color = "#ff9900";
+    else if(score < 75) color = "#ffd500";
+    else if(score < 90) color = "#00cc88";
+    else color = "#00aaff";
+
+    let circle = document.querySelector(".progress");
+    let radius = 70;
+    let circumference = 2 * Math.PI * radius;
+
+    let offset = circumference - (score/100)*circumference;
+
+    /* ⏳ DELAY FOR ANIMATION */
+    setTimeout(()=>{
+        circle.style.stroke = color;
+        circle.style.strokeDashoffset = offset;
+        document.querySelector(".inner span").style.color = color;
+    },500);
+};
+</script>
+
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+
+<div class="box">
+
+<h1>🌿 {{ dosha }} Dosha</h1>
+
+<div class="circle">
+
+<svg width="180" height="180">
+    <circle class="bg" cx="90" cy="90" r="70"></circle>
+    <circle class="progress" cx="90" cy="90" r="70"></circle>
+</svg>
+
+<div class="inner">
+    <span>{{ sleep_score }}%</span>
+    <div>{{ score_status }}</div>
+</div>
+
+</div>
+
+<button onclick="showTips()">Show Tips</button>
+
+<div class="tips" id="tips">
+<ul>
+{% for tip in tips %}
+<li>{{ tip }}</li>
+{% endfor %}
+</ul>
+</div>
+
+<a href="{% url 'login' %}">Back</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>NIDRAVEDA | Ayurvedic Sleep Intelligence</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at bottom, #07130d, #000000 80%);
+            color: #eafff1;
+            min-height: 100vh;
+            text-align: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ⭐ Stars */
+        .stars::after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ff88;
+            box-shadow:
+                100px 150px #00ff88,
+                250px 300px #00ff88,
+                400px 100px #00ff88,
+                600px 250px #00ff88,
+                800px 180px #00ff88,
+                1000px 120px #00ff88,
+                1200px 280px #00ff88,
+                1400px 200px #00ff88;
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        /* ☁️ MOVING NEON CLOUDS */
+        .clouds {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            top: 0;
+            left: -50%;
+            z-index: 1;
+            animation: moveClouds 70s linear infinite;
+        }
+
+        .clouds::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 70%, rgba(0,255,120,0.25) 0%, transparent 40%),
+                radial-gradient(circle at 40% 60%, rgba(0,255,120,0.3) 0%, transparent 45%),
+                radial-gradient(circle at 60% 75%, rgba(0,255,120,0.25) 0%, transparent 40%),
+                radial-gradient(circle at 80% 65%, rgba(0,255,120,0.3) 0%, transparent 45%);
+            filter: blur(50px);
+        }
+
+        @keyframes moveClouds {
+            from { transform: translateX(0); }
+            to { transform: translateX(25%); }
+        }
+
+        /* 🌙 Moon */
+        .moon {
+            position: absolute;
+            top: 80px;
+            right: 120px;
+            width: 110px;
+            height: 110px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 30px #00ff88;
+            animation: floatMoon 6s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes floatMoon {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Content */
+        .content {
+            padding-top: 120px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .logo {
+            font-size: 44px;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 15px #00ff88;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #b6ffd8;
+        }
+
+        p {
+            max-width: 600px;
+            margin: 20px auto;
+            color: #ccffe6;
+            line-height: 1.6;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            border: 1px solid #00ff88;
+            background: black;
+            color: #00ff88;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #00ff88;
+            color: black;
+            box-shadow: 0 0 20px #00ff88;
+        }
+
+        /* 🔥 Popup Section */
+        .popup-container {
+            margin-top: 120px;
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding-bottom: 100px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .popup {
+            width: 280px;
+            height: 230px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid #00ff88;
+            border-radius: 20px;
+            color: #ccffe6;
+            box-shadow: 0 0 12px rgba(0,255,136,0.25);
+            font-size: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .popup:hover {
+            transform: translateY(-25px);
+            box-shadow: 0 15px 35px rgba(0,255,136,0.6);
+        }
+
+        .popup h3 {
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px){
+            .popup-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
+
+            .moon {
+                width: 70px;
+                height: 70px;
+                right: 30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <audio autoplay loop>
+        <source src="{% static 'night.mp3' %}" type="audio/mpeg">
+    </audio>
+
+    <div class="stars"></div>
+    <div class="clouds"></div>
+    <div class="moon"></div>
+
+    <div class="content">
+        <div class="logo">NIDRAVEDA 😴</div>
+        <h2>Ayurvedic Sleep Intelligence</h2>
+
+        <p>
+            Analyze your sleep using Ayurvedic dosha principles.
+            Discover your sleep score and improve your lifestyle
+            for better rest and balanced living.
+        </p>
+
+        <a href="{% url 'login' %}" class="btn">
+            Start Tracking Sleep
+        </a>
+    </div>
+
+    <div class="popup-container">
+
+        <div class="popup">
+            <h3>Sleep Analysis</h3>
+            Analyze sleep duration, quality, and disturbances 
+            to determine your dominant dosha and sleep balance.
+        </div>
+
+        <div class="popup">
+            <h3>Tracking Methods</h3>
+            Track sleep time, wake time, and consistency 
+            to monitor patterns and improve rest quality.
+        </div>
+
+        <div class="popup">
+            <h3>Practical Limitations</h3>
+            Insights are lifestyle-based recommendations 
+            and may vary depending on habits and environment.
+        </div>
+
+    </div>
+
+</body>
+</html>

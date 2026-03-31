@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+<title>NIDRAVEDA | Ayurvedic Sleep Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ---------------- BODY ---------------- */
+
+body{
+margin:0;
+padding:0;
+font-family:'Segoe UI',sans-serif;
+background:radial-gradient(circle at top,#0f1f14,#000000 85%);
+color:#eafff1;
+min-height:100vh;
+text-align:center;
+position:relative;
+overflow-x:hidden;
+padding-top:80px;
+}
+
+/* ---------------- NAVBAR ---------------- */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:rgba(0,0,0,0.85);
+padding:18px 0;
+backdrop-filter:blur(10px);
+border-bottom:1px solid #00ff88;
+z-index:1000;
+}
+
+@keyframes navSlide{
+0%{opacity:0;transform:translateY(-40px);}
+100%{opacity:1;transform:translateY(0);}
+}
+
+.navbar a{
+color:#00ff88;
+text-decoration:none;
+margin:0 25px;
+font-size:14px;
+font-weight:500;
+transition:0.3s;
+
+opacity:0;
+animation:navSlide 0.8s forwards;
+}
+
+.navbar a:nth-child(1){animation-delay:0.2s;}
+.navbar a:nth-child(2){animation-delay:0.4s;}
+.navbar a:nth-child(3){animation-delay:0.6s;}
+.navbar a:nth-child(4){animation-delay:0.8s;}
+.navbar a:nth-child(5){animation-delay:1s;}
+
+.navbar a:hover{
+text-shadow:0 0 12px #00ff88;
+}
+
+/* ---------------- MOON ---------------- */
+
+.moon{
+position:absolute;
+top:120px;
+right:120px;
+width:100px;
+height:100px;
+background:#ffffff;
+border-radius:50%;
+box-shadow:0 0 25px #00ff88;
+animation:floatMoon 6s ease-in-out infinite;
+}
+
+@keyframes floatMoon{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+/* ---------------- STARS ---------------- */
+
+.stars::after{
+content:"";
+position:absolute;
+width:2px;
+height:2px;
+background:#00ff88;
+box-shadow:
+120px 150px #00ff88,
+260px 280px #00ff88,
+480px 120px #00ff88,
+720px 200px #00ff88,
+980px 160px #00ff88;
+opacity:0.6;
+}
+
+/* ---------------- CONTENT ---------------- */
+
+.content{
+padding-top:60px;
+}
+
+.logo{
+font-size:42px;
+font-weight:bold;
+color:#00ff88;
+text-shadow:0 0 12px #00ff88;
+margin-bottom:10px;
+}
+
+h2{
+color:#b6ffd8;
+}
+
+p{
+max-width:600px;
+margin:20px auto;
+color:#ccffe6;
+line-height:1.6;
+}
+
+/* ---------------- BUTTON ---------------- */
+
+@keyframes pulseGlow{
+0%{box-shadow:0 0 5px #00ff88;transform:scale(1);}
+50%{box-shadow:0 0 20px #00ff88;transform:scale(1.05);}
+100%{box-shadow:0 0 5px #00ff88;transform:scale(1);}
+}
+
+.btn{
+padding:12px 30px;
+font-weight:bold;
+border-radius:30px;
+border:1px solid #00ff88;
+background:black;
+color:#00ff88;
+text-decoration:none;
+display:inline-block;
+transition:0.3s;
+
+animation:pulseGlow 2.5s infinite;
+}
+
+.btn:hover{
+background:#00ff88;
+color:black;
+transform:scale(1.1);
+box-shadow:0 0 25px #00ff88;
+}
+
+/* ---------------- POPUP CONTAINER ---------------- */
+
+.popup-container{
+margin-top:100px;
+display:flex;
+gap:50px;
+justify-content:center;
+flex-wrap:wrap;
+padding-bottom:80px;
+}
+
+/* ---------------- FALL ANIMATION ---------------- */
+
+@keyframes fallDown{
+0%{
+transform:translateY(-250px);
+opacity:0;
+}
+70%{
+transform:translateY(20px);
+}
+100%{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+.popup{
+width:270px;
+height:220px;
+padding:25px;
+background:rgba(10,10,10,0.9);
+border:1px solid #00ff88;
+border-radius:18px;
+color:#ccffe6;
+box-shadow:0 0 10px rgba(0,255,136,0.25);
+font-size:14px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+
+opacity:0;
+animation:fallDown 1s ease forwards;
+}
+
+/* boxes fall one after another */
+
+.popup:nth-child(1){animation-delay:0.5s;}
+.popup:nth-child(2){animation-delay:1.2s;}
+.popup:nth-child(3){animation-delay:1.9s;}
+
+/* hover popup */
+
+.popup:hover{
+transform:scale(1.12);
+box-shadow:0 0 30px #00ff88;
+}
+
+.popup h3{
+margin-bottom:12px;
+font-size:17px;
+color:#ffffff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<a href="{% url 'landing' %}">Home</a>
+<a href="{% url 'history' %}">History</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'login' %}">Login</a>
+<a href="{% url 'register' %}">Register</a>
+</div>
+
+<audio autoplay loop>
+<source src="{% static 'night.mp3' %}" type="audio/mpeg">
+</audio>
+
+<div class="stars"></div>
+<div class="moon"></div>
+
+<div class="content">
+
+<div class="logo">NIDRAVEDA 😴</div>
+
+<h2>Ayurvedic Sleep Intelligence</h2>
+
+<p>
+Analyze your sleep using Ayurvedic dosha principles.
+Discover your sleep score and improve your lifestyle
+for better rest and balanced living.
+</p>
+
+<a href="{% url 'login' %}" class="btn">
+Start Tracking Sleep
+</a>
+
+</div>
+
+<div class="popup-container">
+
+<div class="popup">
+<h3>Sleep Analysis</h3>
+Analyze sleep duration, quality, and disturbances.
+</div>
+
+<div class="popup">
+<h3>Tracking Methods</h3>
+Track sleep time, wake time, and consistency.
+</div>
+
+<div class="popup">
+<h3>Practical Limitations</h3>
+Lifestyle-based insights and recommendations.
+</div>
+
+</div>
+
+</body>
+</html>
+
